@@ -1,0 +1,65 @@
+Not Update....
+
+├── node_modules
+├── public/
+├── src/
+│    ├── Animations/
+│    │   │   ├── GlassSurface/
+│    │   │   │   ├── GlassSurface.css
+│    │   │   │   └── GlassSurface.jsx
+│    │   │   └── TargetCursor/
+│    │   │       ├── TargetCursor.css
+│    │   │       └── TargetCursor.jsx
+│    ├── assets/
+│    │   ├── profile.jpg
+│    │   └── VipulSahdevResume.pdf
+│    ├── components/
+│    │   ├── common/
+│    │   │   ├── AuthModal.jsx
+│    │   │   ├── GlassCard.jsx
+│    │   │   ├── Hero.jsx
+│    │   │   ├── LazyCOmponentWrapper.jsx
+│    │   │   ├── LazyImage.jsx
+│    │   │   ├── Navigation.jsx
+│    │   │   ├── Portal.jsx
+│    │   │   ├── ScrollToTop.jsx
+│    │   │   └── ShinyText.jsx
+│    │   ├── styles/
+│    │   │   ├── AuthModal.css
+│    │   │   ├── Contact.css
+│    │   │   ├── Hero.css
+│    │   │   ├── LazyComponent.css
+│    │   │   ├── LazyImage.css
+│    │   │   ├── Navigation.css
+│    │   │   ├── Portfolio.css
+│    │   │   ├── Projects.css
+│    │   │   ├── Resume.css
+│    │   │   ├── ShinyText.css
+│    │   │   ├── SilverTheme.css
+│    │   │   ├── Skills.css
+│    │   │   ├── Vision.css
+│    │   │   └── WeatherForecast.css
+│    │   └── WeatherForecast.jsx
+│    ├── pages/
+│    │   ├── lazy/
+│    │   │    ├── LazyDemo.jsx
+│    │   │    └── LazyProjects.jsx
+│    │   ├── Contact.jsx
+│    │   ├── Demo.jsx
+│    │   ├── Home.jsx
+│    │   ├── Projects.jsx
+│    │   ├── Resume.jsx
+│    │   ├── Skills.jsx
+│    │   └── Vision.jsx
+│    ├── App.css
+│    ├── App.jsx
+│    ├── index.css
+│    └── main.jsx
+├── index.html
+├── eslint.config.js
+├── jsrepo.json
+├── package-lock.json
+├── package.json
+├── README.md
+├── structure.txt
+└── vite.config.js

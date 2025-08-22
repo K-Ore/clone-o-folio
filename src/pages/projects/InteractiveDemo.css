@@ -1,0 +1,561 @@
+/* Demo Projects Section Specific Styles */
+.demo-projects-section {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem) 1rem;
+  width: 100%;
+  min-height: 90vh;
+  overflow: hidden;
+}
+
+/* Demo Carousel Container */
+.demo-carousel-container {
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  perspective: 1800px;
+  height: clamp(306px, 38vh, 383px); /* Further reduced from 360px-450px */
+  margin-bottom: 3rem; /* Added distance from indicators */
+}
+
+/* Demo Carousel Stage */
+.demo-carousel-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* Demo Carousel Slide - Additional 15% reduction */
+.demo-carousel-slide {
+  position: absolute;
+  width: clamp(214px, 54vw, 344px); /* Further reduced from 252px, 63vw, 405px */
+  height: auto;
+  display: flex;
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Enhanced blur effects for inactive cards */
+.demo-carousel-slide:not([style*="blur(0px)"]) {
+  filter: blur(4px) !important; /* Enhanced blur for inactive cards */
+}
+
+.demo-carousel-slide[style*="blur(3px)"] {
+  filter: blur(6px) !important; /* More blur for side cards */
+}
+
+.demo-carousel-slide[style*="blur(5px)"] {
+  filter: blur(8px) !important; /* Maximum blur for far cards */
+}
+
+/* Demo Carousel Card - Additional 15% reduction */
+.glass-card.demo-carousel-card {
+  width: 100%;
+  min-height: clamp(268px, 31vh, 306px); /* Further reduced from 315px, 36vh, 360px */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(0.92rem, 2.3vw, 1.53rem); /* Further reduced from 1.08rem, 2.7vw, 1.8rem */
+  border-radius: 19px; /* Further reduced from 22px */
+  background: linear-gradient(145deg, rgba(169, 169, 169, 0.08), rgba(169, 169, 169, 0.03));
+  border: 2px solid rgba(169, 169, 169, 0.3);
+  box-shadow: 0 15px 38px rgba(0, 0, 0, 0.25); /* Further reduced from 0 18px 45px */
+  position: relative;
+  overflow: hidden;
+  transition: filter 0.8s ease; /* Smooth blur transition */
+}
+
+.glass-card.demo-carousel-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(169, 169, 169, 0.15), transparent);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+
+.demo-carousel-slide[style*="blur(0px)"] .glass-card:hover::before {
+  left: 100%;
+}
+
+/* Upcoming Card Styling */
+.glass-card.upcoming-card {
+  background: linear-gradient(145deg, rgba(255, 215, 0, 0.08), rgba(255, 215, 0, 0.03));
+  border: 2px solid rgba(255, 215, 0, 0.4);
+  box-shadow: 0 15px 38px rgba(255, 215, 0, 0.1); /* Further reduced from 0 18px 45px */
+}
+
+.glass-card.upcoming-card::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.15), transparent);
+}
+
+.upcoming-card .demo-project-title {
+  color: rgba(255, 215, 0, 1) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem; /* Further reduced from 0.45rem */
+}
+
+.upcoming-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.23rem; /* Further reduced from 0.27rem */
+  font-size: 0.54rem; /* Further reduced from 0.63rem */
+  color: rgba(255, 215, 0, 0.9);
+  background: rgba(255, 215, 0, 0.1);
+  padding: 0.15rem 0.46rem; /* Further reduced from 0.18rem 0.54rem */
+  border-radius: 9px; /* Further reduced from 11px */
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  align-self: flex-start;
+  font-weight: 500;
+}
+
+/* Demo Project Content */
+.demo-carousel-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.demo-project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: clamp(0.77rem, 1.53vw, 1.15rem); /* Further reduced from 0.9rem, 1.8vw, 1.35rem */
+  gap: 0.77rem; /* Further reduced from 0.9rem */
+}
+
+.demo-project-title {
+  font-size: clamp(0.84rem, 1.91vw, 1.22rem); /* Further reduced from 0.99rem, 2.25vw, 1.44rem */
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+  color: rgba(169, 169, 169, 1);
+  flex: 1;
+}
+
+.demo-project-date {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem; /* Further reduced from 0.45rem */
+  font-size: clamp(0.61rem, 1.15vw, 0.69rem); /* Further reduced from 0.72rem, 1.35vw, 0.81rem */
+  white-space: nowrap;
+  padding: clamp(0.23rem, 0.77vw, 0.31rem) clamp(0.46rem, 1.15vw, 0.61rem); /* Further reduced */
+  background: rgba(169, 169, 169, 0.1);
+  border: 1px solid rgba(169, 169, 169, 0.3);
+  border-radius: 12px; /* Further reduced from 14px */
+  transition: all 0.3s ease;
+}
+
+.demo-project-date.upcoming-date {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: rgba(255, 215, 0, 0.3);
+  color: rgba(255, 215, 0, 1);
+}
+
+.demo-project-date svg {
+  color: rgba(169, 169, 169, 1);
+  width: 12px; /* Further reduced from 14px */
+  height: 12px; /* Further reduced from 14px */
+}
+
+.upcoming-date svg {
+  color: rgba(255, 215, 0, 1);
+}
+
+.demo-project-description {
+  line-height: 1.6;
+  margin-bottom: clamp(0.77rem, 1.53vw, 1.15rem); /* Further reduced from 0.9rem, 1.8vw, 1.35rem */
+  font-size: clamp(0.65rem, 1.38vw, 0.77rem); /* Further reduced from 0.77rem, 1.62vw, 0.9rem */
+  color: rgba(255, 255, 255, 0.9);
+  flex-grow: 1;
+}
+
+.demo-project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.31rem, 0.77vw, 0.46rem); /* Further reduced from 0.36rem, 0.9vw, 0.54rem */
+  margin-bottom: clamp(0.77rem, 1.53vw, 1.15rem); /* Further reduced from 0.9rem, 1.8vw, 1.35rem */
+}
+
+.demo-carousel-tech-tag {
+  background: linear-gradient(135deg, rgba(169, 169, 169, 0.15), rgba(169, 169, 169, 0.08)) !important;
+  border: 1px solid rgba(169, 169, 169, 0.3) !important;
+  color: rgba(169, 169, 169, 0.95);
+  padding: clamp(0.23rem, 0.77vw, 0.31rem) clamp(0.46rem, 1.15vw, 0.61rem); /* Further reduced */
+  border-radius: 14px; /* Further reduced from 16px */
+  font-size: clamp(0.54rem, 0.92vw, 0.61rem); /* Further reduced from 0.63rem, 1.08vw, 0.72rem */
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.upcoming-tech-tag {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.08)) !important;
+  border: 1px solid rgba(255, 215, 0, 0.3) !important;
+  color: rgba(255, 215, 0, 0.95);
+  padding: clamp(0.23rem, 0.77vw, 0.31rem) clamp(0.46rem, 1.15vw, 0.61rem); /* Further reduced */
+  border-radius: 14px; /* Further reduced from 16px */
+  font-size: clamp(0.54rem, 0.92vw, 0.61rem); /* Further reduced from 0.63rem, 1.08vw, 0.72rem */
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.demo-project-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.demo-carousel-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem; /* Further reduced from 0.45rem */
+  padding: clamp(0.38rem, 1.15vw, 0.46rem) clamp(0.77rem, 1.91vw, 0.92rem); /* Further reduced */
+  border: 1px solid rgba(169, 169, 169, 0.6);
+  border-radius: 15px; /* Further reduced from 18px */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-size: clamp(0.61rem, 1.15vw, 0.69rem); /* Further reduced from 0.72rem, 1.35vw, 0.81rem */
+  background: linear-gradient(135deg, rgba(169, 169, 169, 0.15), rgba(169, 169, 169, 0.05));
+  color: rgba(169, 169, 169, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.upcoming-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem; /* Further reduced from 0.45rem */
+  padding: clamp(0.38rem, 1.15vw, 0.46rem) clamp(0.77rem, 1.91vw, 0.92rem); /* Further reduced */
+  border: 1px solid rgba(255, 215, 0, 0.6);
+  border-radius: 15px; /* Further reduced from 18px */
+  font-weight: 600;
+  font-size: clamp(0.61rem, 1.15vw, 0.69rem); /* Further reduced from 0.72rem, 1.35vw, 0.81rem */
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
+  color: rgba(255, 215, 0, 1);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.demo-carousel-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(169, 169, 169, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.demo-carousel-slide[style*="blur(0px)"] .demo-carousel-button:hover::before {
+  left: 100%;
+}
+
+.demo-carousel-slide[style*="blur(0px)"] .demo-carousel-button:hover {
+  background: linear-gradient(135deg, rgba(169, 169, 169, 0.25), rgba(169, 169, 169, 0.15));
+  transform: translateY(-2px) scale(1.05);
+  border-color: rgba(169, 169, 169, 0.8);
+  box-shadow: 0 8px 20px rgba(169, 169, 169, 0.2); /* Further reduced from 0 9px 23px */
+}
+
+.demo-carousel-button svg {
+  color: rgba(169, 169, 169, 1);
+  transition: transform 0.3s ease;
+  width: 11px; /* Further reduced from 13px */
+  height: 11px; /* Further reduced from 13px */
+}
+
+.demo-carousel-slide[style*="blur(0px)"] .demo-carousel-button:hover svg {
+  transform: scale(1.1);
+}
+
+/* Demo Carousel Indicators - Increased distance */
+.demo-carousel-indicators {
+  position: absolute;
+  bottom: clamp(-45px, -8vw, -35px); /* Moved further down from cards */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(0.46rem, 1.15vw, 0.77rem); /* Further reduced from 0.54rem, 1.35vw, 0.9rem */
+  z-index: 100;
+  padding: 1rem; /* Added padding for better spacing */
+}
+
+.demo-carousel-indicator {
+  width: clamp(8px, 1.53vw, 9px); /* Further reduced from 9px, 1.8vw, 11px */
+  height: clamp(8px, 1.53vw, 9px); /* Further reduced from 9px, 1.8vw, 11px */
+  background: rgba(169, 169, 169, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: 2px solid rgba(169, 169, 169, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-carousel-indicator.upcoming-indicator {
+  background: rgba(255, 215, 0, 0.4);
+  border-color: rgba(255, 215, 0, 0.2);
+}
+
+.demo-carousel-indicator.upcoming-indicator.active {
+  background: rgba(255, 215, 0, 1);
+  border-color: rgba(255, 215, 0, 1);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); /* Further reduced from 0 0 23px */
+}
+
+.demo-carousel-indicator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(169, 169, 169, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.demo-carousel-indicator:hover::before {
+  left: 100%;
+}
+
+.demo-carousel-indicator:hover {
+  background: rgba(169, 169, 169, 0.6);
+  transform: scale(1.3);
+  border-color: rgba(169, 169, 169, 0.4);
+  box-shadow: 0 0 12px rgba(169, 169, 169, 0.3); /* Further reduced from 0 0 14px */
+}
+
+.demo-carousel-indicator.active {
+  background: rgba(169, 169, 169, 1);
+  border-color: rgba(169, 169, 169, 1);
+  transform: scale(1.5);
+  box-shadow: 0 0 20px rgba(169, 169, 169, 0.6); /* Further reduced from 0 0 23px */
+}
+
+.demo-carousel-indicator.active:hover {
+  transform: scale(1.6);
+  box-shadow: 0 0 23px rgba(169, 169, 169, 0.8); /* Further reduced from 0 0 27px */
+}
+
+/* Ultra Responsive Design */
+@media (max-width: 1200px) {
+  .demo-carousel-container {
+    max-width: 95vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .demo-projects-section {
+    padding: 2rem 0.5rem;
+    min-height: 80vh;
+  }
+  
+  .demo-carousel-container {
+    height: 344px; /* Further reduced from 405px */
+    max-width: 90vw;
+    margin-bottom: 2.5rem; /* Adjusted distance */
+  }
+  
+  .demo-carousel-slide {
+    width: 65vw; /* Further reduced from 77vw */
+    max-width: 268px; /* Further reduced from 315px */
+  }
+  
+  .glass-card.demo-carousel-card {
+    min-height: 291px; /* Further reduced from 342px */
+    padding: 1.15rem; /* Further reduced from 1.35rem */
+  }
+  
+  .demo-project-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.61rem; /* Further reduced from 0.72rem */
+    margin-bottom: 0.77rem; /* Further reduced from 0.9rem */
+  }
+  
+  .demo-project-date {
+    align-self: flex-start;
+  }
+  
+  .demo-carousel-indicators {
+    bottom: -40px; /* Adjusted for tablet */
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-projects-section {
+    padding: 1.5rem 0.25rem;
+    min-height: 75vh;
+  }
+  
+  .demo-carousel-container {
+    height: 306px; /* Further reduced from 360px */
+    max-width: 95vw;
+    margin-bottom: 2rem; /* Adjusted distance */
+  }
+  
+  .demo-carousel-slide {
+    width: 69vw; /* Further reduced from 81vw */
+    max-width: 230px; /* Further reduced from 270px */
+  }
+  
+  .glass-card.demo-carousel-card {
+    min-height: 268px; /* Further reduced from 315px */
+    padding: 0.92rem; /* Further reduced from 1.08rem */
+  }
+  
+  .demo-project-technologies {
+    gap: 0.31rem; /* Further reduced from 0.36rem */
+    margin-bottom: 0.77rem; /* Further reduced from 0.9rem */
+  }
+  
+  .upcoming-badge {
+    font-size: 0.50rem; /* Further reduced from 0.59rem */
+    padding: 0.12rem 0.38rem; /* Further reduced from 0.14rem 0.45rem */
+  }
+  
+  .demo-carousel-indicators {
+    bottom: -35px; /* Adjusted for mobile */
+  }
+}
+
+@media (max-width: 360px) {
+  .demo-carousel-container {
+    height: 291px; /* Further reduced from 342px */
+    margin-bottom: 1.5rem; /* Adjusted distance */
+  }
+  
+  .demo-carousel-slide {
+    width: 73vw; /* Further reduced from 86vw */
+  }
+  
+  .glass-card.demo-carousel-card {
+    min-height: 245px; /* Further reduced from 288px */
+    padding: 0.77rem; /* Further reduced from 0.9rem */
+  }
+  
+  .demo-project-header {
+    gap: 0.38rem; /* Further reduced from 0.45rem */
+  }
+  
+  .demo-carousel-indicators {
+    bottom: -30px; /* Adjusted for small mobile */
+  }
+}
+
+/* Large Desktop Optimization */
+@media (min-width: 1400px) {
+  .demo-carousel-container {
+    height: 421px; /* Further reduced from 495px */
+    margin-bottom: 4rem; /* Increased distance */
+  }
+  
+  .demo-carousel-slide {
+    max-width: 383px; /* Further reduced from 450px */
+  }
+  
+  .glass-card.demo-carousel-card {
+    min-height: 344px; /* Further reduced from 405px */
+  }
+  
+  .demo-carousel-indicators {
+    bottom: -50px; /* Increased distance for large screens */
+  }
+}
+
+/* Enhanced Blur Transitions */
+.demo-carousel-slide {
+  animation: slideIn 0.8s ease-out;
+  filter: blur(4px); /* Default blur for all inactive cards */
+  transition: filter 0.8s ease, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.8s ease;
+}
+
+.demo-carousel-slide[style*="blur(0px)"] {
+  filter: blur(0px) !important; /* Active card - no blur */
+}
+
+/* Animation Effects */
+@keyframes slideIn {
+  0% { transform: translateY(100px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes goldGlow {
+  0%, 100% { box-shadow: 0 15px 38px rgba(255, 215, 0, 0.1); } /* Further reduced */
+  50% { box-shadow: 0 15px 38px rgba(255, 215, 0, 0.2); } /* Further reduced */
+}
+
+.glass-card.upcoming-card {
+  animation: goldGlow 3s ease-in-out infinite;
+}
+
+/* Accessibility and Performance */
+@media (prefers-reduced-motion: reduce) {
+  .demo-carousel-slide,
+  .glass-card.demo-carousel-card,
+  .demo-carousel-indicator,
+  .demo-carousel-button,
+  .glass-card.upcoming-card {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.demo-carousel-indicator:focus,
+.demo-carousel-button:focus {
+  outline: 2px solid rgba(169, 169, 169, 0.8);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: high) {
+  .demo-project-title {
+    color: #ffffff !important;
+  }
+  
+  .upcoming-card .demo-project-title {
+    color: #ffff00 !important;
+  }
+  
+  .demo-carousel-indicator {
+    border-width: 3px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .demo-carousel-indicators,
+  .demo-carousel-button,
+  .upcoming-button {
+    display: none;
+  }
+  
+  .demo-carousel-slide {
+    position: static;
+    width: 100%;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
